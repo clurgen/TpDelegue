@@ -1,20 +1,33 @@
-# TpDelegue
+# TpDelegue — délégués et événements en C#
 
-**Présentation du projet**
+> TP de BTS SIO sur les **délégués** (delegates) et les événements : un livre qui notifie ses abonnés quand son prix change, et une interface Windows Forms qui réagit.
 
-Le but est d'utiliser les délégués. Un delegate est un type référence qui peut être utilisé pour encapsuler 
-une méthode anonyme ou nommée. 
-C'est un type qui ne contient pas de données mais qui pointe sur un objet. On peut donc travailler sur une variable en 
-affectant les autres automatiquement.
+![C#](https://img.shields.io/badge/C%23-WinForms-239120?logo=csharp&logoColor=white)
 
-Diagramme de classe 
+## Contexte
 
-![alt text](https://github.com/clurgen/TpDelegue/blob/master/ClasseCalculatrice.PNG)
+Travail pratique de **BTS SIO** (avril 2019).
 
-Délégué :
+## Fonctionnalités
 
-![alt text](https://github.com/clurgen/TpDelegue/blob/master/ClasseCalculatriceDefDelegue.PNG)
+- Classe `Livre` (titre, prix HT, taux de TVA, prix TTC calculé, hausse annuelle) qui déclenche un **délégué** `ChangementPrixPrototype` à chaque changement de prix.
+- `ChangementPrixEventArgs` : arguments d'événement (ancien prix, nouveau prix, nouveau prix TTC).
+- Formulaires `FMain`, `FLivre`, `FHistorique` : l'historique des changements de prix s'alimente automatiquement par abonnement au délégué.
+- Diagrammes de classes dans le dépôt.
 
-Les outils mis en oeuvre sont visual studio et les delegués
+## Notions mises en œuvre
 
-*Langage C#*
+Délégués, événements, `EventArgs` personnalisés, abonnement/désabonnement, Windows Forms.
+
+## Lancement
+
+Ouvrir dans Visual Studio, compiler, exécuter (`Program.cs`). [À COMPLÉTER : fichier solution absent du dépôt]
+
+## Ce que ce projet m'a appris
+
+- Le patron *Observateur* via les délégués et la communication entre formulaires sans couplage fort.
+
+## Pistes d'amélioration
+
+- Utiliser `event` et `EventHandler<T>` (plutôt qu'un champ délégué public), des types `decimal` cohérents, des tests.
+- Dépôt pédagogique : candidat à l'**archivage**.
